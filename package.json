@@ -1,0 +1,30 @@
+{
+  "name": "temp-mail",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply temp-mail-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply temp-mail-db --remote",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.7.6",
+    "drizzle-orm": "^0.38.0",
+    "hono": "^4.7.0",
+    "nanoid": "^5.1.0",
+    "postal-mime": "^2.4.0",
+    "zod": "3"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.8.0",
+    "@cloudflare/workers-types": "^4.20250313.0",
+    "drizzle-kit": "^0.30.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "wrangler": "^4.71.0"
+  }
+}
